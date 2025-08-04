@@ -1,0 +1,118 @@
+using System;
+
+namespace OOPConcepts
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("=== Inheritance and Method Overriding ===");
+            Animal genericAnimal = new Animal();
+            Dog myDog = new Dog();
+            Cat myCat = new Cat();
+
+            genericAnimal.MakeSound();
+            myDog.MakeSound();
+            myCat.MakeSound();
+
+            Console.WriteLine("\n=== Abstract Classes and Methods ===");
+            Circle myCircle = new Circle(5);
+            Rectangle myRectangle = new Rectangle(4, 6);
+
+            Console.WriteLine($"Circle area: {myCircle.GetArea():F2}");
+            Console.WriteLine($"Rectangle area: {myRectangle.GetArea()}");
+
+            Console.WriteLine("\n=== Interfaces ===");
+            IMovable myCar = new Car();
+            IMovable myBicycle = new Bicycle();
+
+            myCar.Move();
+            myBicycle.Move();
+        }
+    }
+
+    // Inheritance and Method Overriding
+    public class Animal
+    {
+        public virtual void MakeSound()
+        {
+            Console.WriteLine("Some generic sound");
+        }
+    }
+
+    public class Dog : Animal
+    {
+        public override void MakeSound()
+        {
+            Console.WriteLine("Bark");
+        }
+    }
+
+    public class Cat : Animal
+    {
+        public override void MakeSound()
+        {
+            Console.WriteLine("Meow");
+        }
+    }
+
+    // Abstract Classes and Methods
+    public abstract class Shape
+    {
+        public abstract double GetArea();
+    }
+
+    public class Circle : Shape
+    {
+        private double radius;
+
+        public Circle(double radius)
+        {
+            this.radius = radius;
+        }
+
+        public override double GetArea()
+        {
+            return Math.PI * radius * radius;
+        }
+    }
+
+    public class Rectangle : Shape
+    {
+        private double length;
+        private double width;
+
+        public Rectangle(double length, double width)
+        {
+            this.length = length;
+            this.width = width;
+        }
+
+        public override double GetArea()
+        {
+            return length * width;
+        }
+    }
+
+    // Interfaces
+    public interface IMovable
+    {
+        void Move();
+    }
+
+    public class Car : IMovable
+    {
+        public void Move()
+        {
+            Console.WriteLine("Car is moving");
+        }
+    }
+
+    public class Bicycle : IMovable
+    {
+        public void Move()
+        {
+            Console.WriteLine("Bicycle is moving");
+        }
+    }
+}
